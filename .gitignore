@@ -1,0 +1,11 @@
+# Private keys and certificates
+*.key
+*.pem
+
+# Environment secrets
+.env
+.env.*
+
+# Kubernetes credentials
+kubeconfig
+*.kubeconfig
