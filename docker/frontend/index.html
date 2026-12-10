@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Hub</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .card h2 {
+            color: #172554;
+        }
+
+        .card p {
+            color: #555;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>E-Commerce Hub</h1>
+        <p>Welcome to our online shopping store</p>
+    </header>
+
+    <div class="container">
+        <h2>Our Products</h2>
+        <div class="products" id="products">
+            <p>Loading products...</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Powered by Kubernetes and Helm</p>
+    </footer>
+
+    <script>
+        fetch('/api/products')
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('products');
+                container.innerHTML = '';
+
+                data.products.forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+
+                    const heading = document.createElement('h2');
+                    heading.textContent = product;
+
+                    const description = document.createElement('p');
+                    description.textContent = 'Available now';
+
+                    card.appendChild(heading);
+                    card.appendChild(description);
+                    container.appendChild(card);
+                });
+            })
+            .catch(error => {
+                document.getElementById('products').textContent =
+                    'Unable to load products.';
+                console.error(error);
+            });
+    </script>
+</body>
+</html>
+
