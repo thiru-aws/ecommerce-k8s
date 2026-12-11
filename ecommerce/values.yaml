@@ -82,4 +82,4 @@ backend:
 ingress:
   enabled: true
   className: traefik
-  host: ecommerce-helm.local
+  host: ecommerce-helm.13.211.109.141.nip.io
