@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Commerce Hub</title>
+    <title>Kotraya Technologies</title>
 
     <style>
         body {
@@ -16,8 +15,18 @@
         header {
             background: #172554;
             color: white;
-            padding: 25px;
+            padding: 35px 20px;
             text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 34px;
+        }
+
+        header p {
+            color: #dbeafe;
+            margin-top: 12px;
         }
 
         .container {
@@ -26,18 +35,25 @@
             padding: 20px;
         }
 
-        .products {
+        .container > h2 {
+            text-align: center;
+            color: #172554;
+            margin-bottom: 30px;
+        }
+
+        .services {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 20px;
         }
 
         .card {
             background: white;
-            padding: 25px;
-            border-radius: 10px;
+            padding: 30px 20px;
+            border-radius: 12px;
             text-align: center;
-            box-shadow: 0 2px 8px #ddd;
+            box-shadow: 0 3px 10px #ddd;
+            border-bottom: 4px solid #2563eb;
         }
 
         .card h2 {
@@ -46,11 +62,12 @@
 
         .card p {
             color: #555;
+            line-height: 1.6;
         }
 
         footer {
             text-align: center;
-            padding: 20px;
+            padding: 25px;
             color: #666;
         }
     </style>
@@ -58,37 +75,49 @@
 
 <body>
     <header>
-        <h1>E-Commerce Hub</h1>
-        <p>Welcome to our online shopping store</p>
+        <h1>Kotraya Technologies</h1>
+        <p>Building Skills. Creating Opportunities. Shaping Careers.</p>
     </header>
 
     <div class="container">
-        <h2>Our Products</h2>
-        <div class="products" id="products">
-            <p>Loading products...</p>
+        <h2>Our Services</h2>
+
+        <div class="services" id="services">
+            <p>Loading services...</p>
         </div>
     </div>
 
     <footer>
-        <p>Powered by Kubernetes and Helm</p>
+        <p>© 2026 Kotraya Technologies. All Rights Reserved.</p>
     </footer>
 
     <script>
-        fetch('/api/products')
-            .then(response => response.json())
+        fetch('/api/services')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to load services');
+                }
+                return response.json();
+            })
             .then(data => {
-                const container = document.getElementById('products');
+                const container = document.getElementById('services');
                 container.innerHTML = '';
 
-                data.products.forEach(product => {
+                const descriptions = {
+                    'Internship': 'Gain practical experience through industry-oriented internship programs.',
+                    'Training': 'Develop technical skills through structured learning and hands-on training.',
+                    'Resume Building': 'Create a professional resume that highlights your skills and experience.'
+                };
+
+                data.services.forEach(service => {
                     const card = document.createElement('div');
                     card.className = 'card';
 
                     const heading = document.createElement('h2');
-                    heading.textContent = product;
+                    heading.textContent = service;
 
                     const description = document.createElement('p');
-                    description.textContent = 'Available now';
+                    description.textContent = descriptions[service] || 'Explore our services.';
 
                     card.appendChild(heading);
                     card.appendChild(description);
@@ -96,11 +125,10 @@
                 });
             })
             .catch(error => {
-                document.getElementById('products').textContent =
-                    'Unable to load products.';
+                document.getElementById('services').textContent =
+                    'Unable to load services. Please try again later.';
                 console.error(error);
             });
     </script>
 </body>
 </html>
-

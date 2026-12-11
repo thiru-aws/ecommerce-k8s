@@ -4,11 +4,15 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return jsonify(message="E-commerce backend is running")
+    return jsonify(message="Kotraya Technologies backend is running")
 
-@app.route("/products")
-def products():
-    return jsonify(products=["Laptop", "Mobile", "Headphones"])
+@app.route("/services")
+def services():
+    return jsonify(services=[
+        "Internship",
+        "Training",
+        "Resume Building"
+    ])
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
